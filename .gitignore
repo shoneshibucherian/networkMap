@@ -1,0 +1,10 @@
+# 1. Ignore all files and directories in the current folder
+_pycache__/
+.env/
+nohup.out
+*.pyc
+
+
+
+# 3. Optional: Re-include the .gitignore file itself
+!.gitignore
