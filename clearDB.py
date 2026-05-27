@@ -6,7 +6,15 @@ import sys
 import configparser # Import the configparser module
 import os # To handle file paths
 import readXLSX
-uri="mongodb://admin:USER@IP/admin"
+config = configparser.ConfigParser()
+config_file_path = os.path.join(os.path.dirname(__file__), 'config.ini') # Get the path to the config.ini file in the same directory as this script
+config.read(config_file_path) # Read the config.ini file
+
+uri = config.get('mongodb', 'uri') # Get the MongoDB URI from the config.ini file
+                         
+
+
+uri=uri
 print("the uri is ", uri, flush=True) #will print this since no exposure of credentials
 client = MongoClient(uri)
 # Send a ping to confirm a successful connection

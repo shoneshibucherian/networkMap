@@ -3,7 +3,7 @@ from datetime import datetime
 
 
 from pymongo import MongoClient
-uri="mongodb://admin:neepodapati@149.165.155.44:27017/admin"
+uri="mongodb://admin:neepodapati@192.168.192.107:27017/admin"
                          
 client = MongoClient(uri)
 class Link:
@@ -14,8 +14,9 @@ class Link:
         self.side_a_switch = side_a_switch
         self.side_a_interface = side_a_interface
         #Convert 100G into bits per second and store it in the bandwidth variable, first remove the "G" from the bandwidth variable and then convert it into bits per second by multiplying it with 1000000000 and store it in the bandwidth variable   
-        bandwidth = bandwidth.replace("G", "")
-        self.bandwidth = int(float(bandwidth) * 1000000000)
+        # bandwidth = bandwidth.replace("G", "")
+        # self.bandwidth = int(float(bandwidth) * 1000000000)
+        self.bandwidth=0
         self.max_utilization_incoming=0
         self.max_utilization_outgoing = 0
         self.side_a_coordinates=self.lookupCoord(side_a_location)
@@ -29,6 +30,7 @@ class Link:
         
         #check if the db exists for the link and if it does then calculate the average and maximum utilisation for the link using the data in the collections for incoming and outgoing traffic for the link, if the db does not exist then return 0 for both average and maximum utilisation for incoming and outgoing traffic for the link
         if self.database_name not in client.list_database_names():
+            print(f"Database {self.database_name} does not exist for link {self.side_a_location} to {self.side_z_location}. Returning 0 for average and maximum utilisation for incoming and outgoing traffic for the link.", flush=True)
             return 0.0
         db = client[self.database_name]
         traffic_collection = db[traffic_collection]
@@ -45,7 +47,8 @@ class Link:
                         '$lte': end
                     }
                 }
-            }, {
+            },
+             {
                 '$group': {
                     '_id': 0, 
                     'avg_bps': {
@@ -79,6 +82,7 @@ class Link:
 
         if max_utilization is None:
             max_utilization = 0.0
+        print(f"Max utilization for {traffic_collection.name} traffic for link {self.side_a_location} to {self.side_z_location} is {max_utilization} Gbps", flush=True)
         
         if traffic_collection.name == "incoming":
             self.max_utilization_incoming = max_utilization

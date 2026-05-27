@@ -9,8 +9,12 @@ import configparser # Import the configparser module
 import os # To handle file paths
 import readXLSX
 import zabix_client
+#i want to read from the config.ini file the mongodb uri and use it to connect to the mongodb database
+config = configparser.ConfigParser()
+config_file_path = os.path.join(os.path.dirname(__file__), 'config.ini') # Get the path to the config.ini file in the same directory as this script
+config.read(config_file_path) # Read the config.ini file
 
-uri="mongodb://admin:PASSWORD@ip:27017/admin"
+uri = config.get('mongodb', 'uri') # Get the MongoDB URI from the config.ini file
 print("the uri is ", uri, flush=True) #will print this since no exposure of credentials
                          
 client = MongoClient(uri)
@@ -34,6 +38,7 @@ def load_data():
         if link_data[key] != 'n/a'  # Replace 'n/a' with the actual value (e.g., None or "n/a")
 
     ]
+    print("Item IDs to fetch from Zabbix:", item_ids)  # 👈 CRITICAL DEBUG
 
     all_data = zabix_client.get_latest_values(item_ids)
     # return 0

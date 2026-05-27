@@ -1,0 +1,325 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": {
+          "type": "grafana",
+          "uid": "-- Grafana --"
+        },
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "fiscalYearStartMonth": 0,
+  "graphTooltip": 0,
+  "links": [],
+  "panels": [
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "eepv1n5dyq4n4c"
+      },
+      "fieldConfig": {
+        "defaults": {},
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 38,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      },
+      "id": 3,
+      "options": {
+        "edges": {
+          "mainStatUnit": "string",
+          "secondaryStatUnit": "string"
+        },
+        "layoutAlgorithm": "force",
+        "nodes": {
+          "arcs": [],
+          "mainStatUnit": "string",
+          "secondaryStatUnit": "string"
+        },
+        "zoomMode": "greedy"
+      },
+      "pluginVersion": "12.4.2",
+      "targets": [
+        {
+          "columns": [],
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "json",
+          "url": "http://192.168.192.107:5000/get_graph?edge=1&start_time=$__from&end_time=$__to",
+          "url_options": {
+            "data": "",
+            "method": "GET"
+          }
+        },
+        {
+          "columns": [],
+          "datasource": {
+            "type": "yesoreyeram-infinity-datasource",
+            "uid": "eepv1n5dyq4n4c"
+          },
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "B",
+          "root_selector": "",
+          "source": "url",
+          "type": "json",
+          "url": "http://192.168.192.107:5000/get_graph?edge=0&start_time=$__from&end_time=$__to",
+          "url_options": {
+            "data": "",
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "New panel",
+      "transparent": true,
+      "type": "nodeGraph"
+    },
+    {
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "eepv1n5dyq4n4c"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "color": {
+            "mode": "thresholds"
+          },
+          "custom": {
+            "hideFrom": {
+              "legend": false,
+              "tooltip": false,
+              "viz": false
+            }
+          },
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "transparent",
+                "value": 0
+              },
+              {
+                "color": "red",
+                "value": 0
+              },
+              {
+                "color": "yellow",
+                "value": 0.2
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "gridPos": {
+        "h": 10,
+        "w": 24,
+        "x": 0,
+        "y": 38
+      },
+      "id": 2,
+      "options": {
+        "basemap": {
+          "config": {
+            "showLabels": true,
+            "theme": "auto"
+          },
+          "name": "Layer 0",
+          "type": "carto"
+        },
+        "common": {
+          "edgeRouting": "Splines",
+          "isMeters": false,
+          "isShowEdgeLegend": true,
+          "isShowLegend": true,
+          "isShowSwitcher": true
+        },
+        "dataLayers": [
+          {
+            "config": {
+              "arcConfig": {
+                "capacity": {
+                  "fixed": 1
+                },
+                "height": 0.5
+              },
+              "arcStyle": {
+                "sideA": {
+                  "arrow": 1,
+                  "color": {
+                    "field": "avg_utilization_incoming",
+                    "fixed": "dark-green"
+                  },
+                  "opacity": 0.4,
+                  "size": {
+                    "fixed": 5,
+                    "max": 20,
+                    "min": 5
+                  },
+                  "textConfig": {
+                    "fontSize": 14
+                  }
+                },
+                "sideB": {
+                  "arrow": 1,
+                  "color": {
+                    "field": "avg_utilization_incoming",
+                    "fixed": "dark-green"
+                  },
+                  "opacity": 0.4,
+                  "size": {
+                    "fixed": 5,
+                    "max": 20,
+                    "min": 5
+                  },
+                  "textConfig": {
+                    "fontSize": 14
+                  }
+                }
+              },
+              "edgeStyle": {
+                "arrow": 0,
+                "color": {
+                  "fixed": "dark-green"
+                },
+                "opacity": 0.6,
+                "size": {
+                  "fixed": 5,
+                  "max": 20,
+                  "min": 5
+                },
+                "textConfig": {
+                  "fontSize": 14
+                }
+              },
+              "groups": [
+                {
+                  "color": "#5794F2",
+                  "iconName": "networking/linux",
+                  "label": "Nodes",
+                  "offset": 0,
+                  "svgTintMode": "markup"
+                },
+                {
+                  "iconName": "",
+                  "label": "UP",
+                  "offset": 0,
+                  "overrides": [
+                    {
+                      "name": "avg_utilization_incoming",
+                      "type": "number",
+                      "value": "0.7"
+                    }
+                  ],
+                  "svgTintMode": "none"
+                }
+              ],
+              "showStat2": true,
+              "style": {
+                "arrow": 0,
+                "color": {
+                  "fixed": "blue"
+                },
+                "opacity": 0.4,
+                "size": {
+                  "fixed": 25,
+                  "max": 20,
+                  "min": 5
+                },
+                "text": {
+                  "field": "locationA",
+                  "fixed": "",
+                  "mode": "field"
+                },
+                "textConfig": {
+                  "fontSize": 11
+                },
+                "useGroups": true
+              }
+            },
+            "displayProperties": [
+              "avg_utilization_outgoing",
+              "avg_utilization_incoming"
+            ],
+            "edgeIdField": "edgeId",
+            "isShowTooltip": true,
+            "locField": "locationA",
+            "location": {
+              "mode": "auto"
+            },
+            "name": "new markers layer",
+            "parField": "locationB",
+            "query": {
+              "id": "byRefId",
+              "options": "A"
+            },
+            "type": "markers"
+          }
+        ],
+        "view": {
+          "allLayers": true,
+          "id": "zero",
+          "lat": 0,
+          "lon": 0,
+          "zoom": 1
+        }
+      },
+      "pluginVersion": "2.3.0",
+      "targets": [
+        {
+          "columns": [],
+          "filters": [],
+          "format": "table",
+          "global_query_id": "",
+          "parser": "backend",
+          "refId": "A",
+          "root_selector": "",
+          "source": "url",
+          "type": "json",
+          "url": "http://192.168.192.107:5000/get_link_data?start_time=$__from&end_time=$__to",
+          "url_options": {
+            "data": "",
+            "method": "GET"
+          }
+        }
+      ],
+      "title": "New panel",
+      "type": "vaduga-mapgl-panel"
+    }
+  ],
+  "preload": false,
+  "schemaVersion": 42,
+  "tags": [],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-2y",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "browser",
+  "title": "test",
+  "uid": "adxtpb2",
+  "version": 19,
+  "weekStart": ""
+}

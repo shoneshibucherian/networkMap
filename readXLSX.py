@@ -1,7 +1,9 @@
 # Reads the Zabix_links_list.xlsx file and produces a dictionary with each key as 
 # {"link1":row1, "link2":row2, ...
 import openpyxl
-file_path = 'Zabbix_Links_List_2026.xlsx'  # Update this with the actual path to your Excel file
+# file_path = 'Zabbix_Links_List_2026.xlsx'  # Update this with the actual path to your Excel file
+file_path = 'Zabbix_Links_List_2026_all_info.xlsx'  # Update this with the actual path to your Excel file
+
 def read_xlsx_to_dict():
     data_dict = {}
     workbook = openpyxl.load_workbook(file_path)

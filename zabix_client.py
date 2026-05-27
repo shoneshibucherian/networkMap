@@ -1,29 +1,12 @@
-# import requests
-# from zabbix_utils import ZabbixAPI
-# from config import *
 
-# class ZabbixClient:
-#     def __init__(self):
-#         self.auth_token = self.login()
-
-#     def login(self):
-#         api = ZabbixAPI(url=ZABBIX_URL)
-#         api.login(token=ZABBIX_TOKEN)
-#         return api
-
-#     def get_latest_value(self, item_id):
-#         print(self.auth_token.host.get())
-#         return self.auth_token.host.get()
 from zabbix_utils import ZabbixAPI
 from datetime import datetime,timezone
+import configparser
+# import zabbix url from config.ini file
+import os
 
 
-zapi = ZabbixAPI(
-    url="URL",
-    
-    user="Admin",
-    password='PASSWORD"'
-)
+
 
 # zapi = ZabbixAPI(
 #     url="https://almighty.ampath.net/zabbix/",
@@ -47,6 +30,27 @@ def save_last_timestamp(ts):
 
 
 def get_latest_values(item_ids):
+    config = configparser.ConfigParser()
+    config_file_path = os.path.join(os.path.dirname(__file__), 'config.ini') # Get the path to the config.ini file in the same directory as this script
+    config.read(config_file_path) # Read the config.ini file
+
+    url = config.get('zabbix', 'url') # Get the Zabbix URL from the config.ini file
+    user = config.get('zabbix', 'user') # Get the Zabbix username from the config.ini file
+    password = config.get('zabbix', 'password') # Get the Zabbix password from the config.ini file
+
+    # zapi = ZabbixAPI(
+    # # url="http://149.165.175.11/zabbix/",
+    # url="http://192.168.192.107/zabbix/",
+
+    # user="Admin",
+    # password='MalayaleePuliAda123"'
+    # )
+
+    zapi = ZabbixAPI(
+    url=url,
+    user=user,
+    password=password
+    )
     #Creates a dictionary with the item_id as the key and the value as a list of dictionaries with the timestamp and the value for that item_id.
     all_data = {item_id: [] for item_id in item_ids}
 
