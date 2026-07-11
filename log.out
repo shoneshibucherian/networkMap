@@ -1,0 +1,58 @@
+the uri is  mongodb://admin:neepodapati@192.168.192.107:27017/admin
+Pinged your deployment. You successfully connected to MongoDB!
+Read the data from the excel file and created a dictionary with the data
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/users/scherian/network_map/loadMongo.py", line 43, in load_data
+    all_data = zabix_client.get_latest_values(item_ids)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/zabix_client.py", line 48, in get_latest_values
+    zapi = ZabbixAPI(url="https://almighty.ampath.net/zabbix/", user="scherian",password='FIUpanthers26!', token="b56e57ed5c5ab6a44cde3a7aced0947dc7bcf96976c74a8b5e6888059f8d3379")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 148, in __init__
+    self.__check_version(skip_version_check)
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 395, in __check_version
+    if self.version < __min_supported__:
+       ^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 211, in version
+    return self.api_version()
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 200, in api_version
+    self.__version = APIVersion(self.apiinfo.version())
+                                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 94, in func
+    return self.parent.send_api_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 365, in send_api_request
+    raise ProcessingError(f"Unable to connect to {self.url}:", err) from None
+zabbix_utils.exceptions.ProcessingError: Unable to connect to https://almighty.ampath.net/zabbix/api_jsonrpc.php: HTTP Error 401: Unauthorized
+Item IDs to fetch from Zabbix: ['64201', '66261', '75275', '75351', '76815', '76891', '163993', '164321', '64163', '66147', '75758', '75858', '174475', '174551', '174010', '174086', '173979', '174055', '174504', '174580', '67869', '67945', '68325', '68401', '64194', '66178', '64232', '66292', '64267', '66403', '64239', '66375', '159948', '160172', '67840', '67916', '68296', '68372', '68809', '68885', '174473', '174549', '76846', '76922', '77291', '77355', '64268', '66404', '93453', '94377', '67842', '67918', '67843', '67919', '67867', '67943', '68298', '68374', '68299', '68375', '68323', '68399', '77303', '77367', '77304', '77368', '77307', '77371', '77310', '77374']
+the uri is  mongodb://admin:neepodapati@192.168.192.107:27017/admin
+Pinged your deployment. You successfully connected to MongoDB!
+Read the data from the excel file and created a dictionary with the data
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+  File "/home/users/scherian/network_map/loadMongo.py", line 43, in load_data
+    all_data = zabix_client.get_latest_values(item_ids)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/zabix_client.py", line 48, in get_latest_values
+    zapi = ZabbixAPI(url="https://almighty.ampath.net/zabbix/")
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 148, in __init__
+    self.__check_version(skip_version_check)
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 395, in __check_version
+    if self.version < __min_supported__:
+       ^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 211, in version
+    return self.api_version()
+           ^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 200, in api_version
+    self.__version = APIVersion(self.apiinfo.version())
+                                ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 94, in func
+    return self.parent.send_api_request(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/users/scherian/network_map/.env/lib/python3.11/site-packages/zabbix_utils/api.py", line 365, in send_api_request
+    raise ProcessingError(f"Unable to connect to {self.url}:", err) from None
+zabbix_utils.exceptions.ProcessingError: Unable to connect to https://almighty.ampath.net/zabbix/api_jsonrpc.php: HTTP Error 401: Unauthorized
+Item IDs to fetch from Zabbix: ['64201', '66261', '75275', '75351', '76815', '76891', '163993', '164321', '64163', '66147', '75758', '75858', '174475', '174551', '174010', '174086', '173979', '174055', '174504', '174580', '67869', '67945', '68325', '68401', '64194', '66178', '64232', '66292', '64267', '66403', '64239', '66375', '159948', '160172', '67840', '67916', '68296', '68372', '68809', '68885', '174473', '174549', '76846', '76922', '77291', '77355', '64268', '66404', '93453', '94377', '67842', '67918', '67843', '67919', '67867', '67943', '68298', '68374', '68299', '68375', '68323', '68399', '77303', '77367', '77304', '77368', '77307', '77371', '77310', '77374']

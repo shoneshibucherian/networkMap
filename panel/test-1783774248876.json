@@ -313,13 +313,13 @@
     "list": []
   },
   "time": {
-    "from": "now-2y",
+    "from": "now-5y",
     "to": "now"
   },
   "timepicker": {},
   "timezone": "browser",
   "title": "test",
   "uid": "adxtpb2",
-  "version": 19,
+  "version": 21,
   "weekStart": ""
 }

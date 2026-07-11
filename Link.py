@@ -23,7 +23,7 @@ class Link:
         self.side_z_coordinates=self.lookupCoord(side_z_location)
         
 
-
+    
     def calculate_average_utilisation(self,traffic_collection, start_time=None, end_time=None):
         #This is the link class, which would contain information about the link such as the side A location, side Z location, would also methods to calculate the average and maximum utilisation of incoming and outgoing traffic for the link.
         # the average and maximum utilisation can be calculated using the incoming and outgoing traffic data for the link which is stored in the MongoDB database. This class would use aggregation queries to calculate the average and maximum utilisation for the link.
@@ -82,7 +82,7 @@ class Link:
 
         if max_utilization is None:
             max_utilization = 0.0
-        print(f"Max utilization for {traffic_collection.name} traffic for link {self.side_a_location} to {self.side_z_location} is {max_utilization} Gbps", flush=True)
+        # print(f"Max utilization for {traffic_collection.name} traffic for link {self.side_a_location} to {self.side_z_location} is {max_utilization} Gbps", flush=True)
         
         if traffic_collection.name == "incoming":
             self.max_utilization_incoming = max_utilization

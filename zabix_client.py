@@ -45,12 +45,23 @@ def get_latest_values(item_ids):
     # user="Admin",
     # password='MalayaleePuliAda123"'
     # )
+    zapi = ZabbixAPI(url="https://almighty.ampath.net/zabbix/")
+    zapi.login(token="b56e57ed5c5ab6a44cde3a7aced0947dc7bcf96976c74a8b5e6888059f8d3379")
+    
+    # zapi = ZabbixAPI(url="http://192.168.192.107/zabbix/")
+    # zapi.login(token="8d1eed45052963c8b4bcad48c834ca931a38b5f1cb4c79d20dfe04e55e45901a")
+    
+    # zapi = ZabbixAPI(
+    #     url="https://almighty.ampath.net/zabbix/",
+        # user="scherian",
+        # password='FIUpanthers26!'
+    # )
 
-    zapi = ZabbixAPI(
-    url=url,
-    user=user,
-    password=password
-    )
+    # zapi = ZabbixAPI(
+    # url=url,
+    # user=user,
+    # password=password
+    # )
     #Creates a dictionary with the item_id as the key and the value as a list of dictionaries with the timestamp and the value for that item_id.
     all_data = {item_id: [] for item_id in item_ids}
 
@@ -79,8 +90,8 @@ def get_latest_values(item_ids):
         limit=8400
     )
 
-    print("Raw data from Zabbix:", data)  # 👈 CRITICAL DEBUG
-    print("\n\n\n", flush=True)
+    # print("Raw data from Zabbix:", data)  # 👈 CRITICAL DEBUG
+    # print("\n\n\n", flush=True)
     for entry in data:
         ts=int(entry["clock"])
         timestamp = datetime.fromtimestamp(ts)

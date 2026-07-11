@@ -38,7 +38,7 @@ def load_data():
         if link_data[key] != 'n/a'  # Replace 'n/a' with the actual value (e.g., None or "n/a")
 
     ]
-    print("Item IDs to fetch from Zabbix:", item_ids)  # 👈 CRITICAL DEBUG
+    print("Item IDs to fetch from Zabbix:", item_ids) 
 
     all_data = zabix_client.get_latest_values(item_ids)
     # return 0

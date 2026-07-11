@@ -107,47 +107,6 @@ def get_graph_data():
     end_time=request.args.get('end_time')
     global nodes
     global edges
-    # nodes = [
-    # { "id": "Washington, D.C.", "title": "Washington, D.C.", "color": "blue" },
-    # { "id": "San Juan, Puerto Rico", "title": "San Juan, Puerto Rico", "color": "blue" },
-    # { "id": "Miami, FL", "title": "Miami, FL", "color": "blue" },
-    # { "id": "Boca Raton, FL", "title": "Boca Raton, FL", "color": "blue" },
-    # { "id": "Buenos Aires, Argentina", "title": "Buenos Aires, Argentina", "color": "blue" },
-    # { "id": "Chicago, IL", "title": "Chicago, IL", "color": "blue" },
-    # { "id": "Panama", "title": "Panama", "color": "blue" },
-    # { "id": "Atlanta, GA", "title": "Atlanta, GA", "color": "blue" },
-    # { "id": "Cape Town, South Africa", "title": "Cape Town, South Africa", "color": "blue" },
-    # { "id": "Santiago, Chile", "title": "Santiago, Chile", "color": "blue" },
-    # { "id": "Fortaleza, Brazil", "title": "Fortaleza, Brazil", "color": "blue" },
-    # { "id": "Jacksonville, FL", "title": "Jacksonville, FL", "color": "blue" },
-    # { "id": "Sao Paulo, Brazil", "title": "Sao Paulo, Brazil", "color": "blue" },
-    # { "id": "Los Angeles, CA", "title": "Los Angeles, CA", "color": "blue" }
-    # ]
-    # edges = [
-    # { "id": "e0", "source": "Miami, FL", "target": "San Juan, Puerto Rico" },
-    # { "id": "e1", "source": "San Juan, Puerto Rico", "target": "Panama" },
-    # { "id": "e2", "source": "Santiago, Chile", "target": "Sao Paulo, Brazil" },
-    # { "id": "e3", "source": "Fortaleza, Brazil", "target": "Cape Town, South Africa", "mainStat": 2 },
-    # { "id": "e4", "source": "Miami, FL", "target": "Fortaleza, Brazil" },
-
-    # { "id": "e5", "source": "Panama", "target": "Santiago, Chile" },
-    # { "id": "e6", "source": "Santiago, Chile", "target": "Buenos Aires, Argentina" },
-    # { "id": "e7", "source": "Buenos Aires, Argentina", "target": "Sao Paulo, Brazil", "mainStat": 5 },
-
-    # { "id": "e8", "source": "Boca Raton, FL", "target": "Sao Paulo, Brazil", "mainStat": 2 },
-    # { "id": "e9", "source": "Miami, FL", "target": "Boca Raton, FL", "mainStat": 3 },
-    # { "id": "e10", "source": "Miami, FL", "target": "Jacksonville, FL", "mainStat": 2 },
-
-    # { "id": "e11", "source": "Boca Raton, FL", "target": "Atlanta, GA", "mainStat": 2 },
-    # { "id": "e12", "source": "Jacksonville, FL", "target": "Atlanta, GA" },
-
-    # { "id": "e13", "source": "Atlanta, GA", "target": "Washington, D.C." },
-    # { "id": "e14", "source": "Atlanta, GA", "target": "Chicago, IL" },
-    # { "id": "e15", "source": "Atlanta, GA", "target": "Los Angeles, CA" },
-
-    # { "id": "e16", "source": "Fortaleza, Brazil", "target": "Sao Paulo, Brazil" }
-    # ]
-        
     if int(edge)==1:
         # edges = createLink.get_edges(edge)
         # print("edges")
@@ -184,18 +143,7 @@ def get_graph_data():
                 else:
                     row["color"]="green"
             i+=1
-            # print(row)
-            
 
-            # if db_name not in unique_link:
-            #     unique_link[db_name] = 1  # Mark this combination as seen
-            # else:
-            #     unique_link[db_name] += 1
-            #     db_name = f"{db_name}#{unique_link[db_name]}"
-            # replace spaces with "_" and "." in the db_name
-
-            # if +row["target"]
-        # print(edges)
 
         return jsonify(edges)
 
@@ -284,14 +232,11 @@ def get_link_data():
     uniqe_links=processed_links(start_time, end_time)
     final_links_data = []
     for base_name in uniqe_links:
-        #format the details field
-        # print(uniqe_links[base_name])
-
-        # uniqe_links[base_name]["details"]=json.dumps(uniqe_links[base_name]["details"],indent=4)
+        
         final_links_data.append(uniqe_links[base_name])
     return jsonify(final_links_data)
     
-    # Replace spaces with underscores and handle special characters in the link name to match the database naming convention
+    
     for link in links_list:
         link.calculate_average_utilisation("incoming", start_time, end_time)
         link.calculate_average_utilisation("outgoing", start_time, end_time)
